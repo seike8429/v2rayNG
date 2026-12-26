@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace = "com.spidervpn.app"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.spidervpn.app"
         minSdk = 24
-        targetSdk = 37
-        versionCode = 751
-        versionName = "2.3.11"
+        targetSdk = 35
+        versionCode = 752
+        versionName = "2.4.0"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
         splits {
