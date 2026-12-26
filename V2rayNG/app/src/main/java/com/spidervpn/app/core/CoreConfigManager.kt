@@ -203,6 +203,11 @@ object CoreConfigManager {
 
         // User routing rules (policyGroupBalancerTags rewrites TAG_PROXY→balancer when main is POLICYGROUP).
         configureRouting(configContext, v2rayConfig, policyGroupBalancerTags)
+        // SpiderVPN AdBlock: blackhole ad/tracker domains before any other rule wins.
+        v2rayConfig.routing.rules.add(0, V2rayConfig.RoutingBean.RulesBean(
+            outboundTag = AppConfig.TAG_BLOCKED,
+            domain = ArrayList(listOf("geosite:category-ads-all") + AdBlock.domains.map { "domain:$it" })
+        ))
         configureFakeDns(v2rayConfig)
         configureDns(configContext, v2rayConfig, policyGroupBalancerTags)
         configureLocalDns(configContext, v2rayConfig)
@@ -891,6 +896,7 @@ object CoreConfigManager {
         remoteDns.forEach { servers.add(it) }
 
         val hosts = buildDnsHostsFromRoutingRules(configContext)
+        AdBlock.domains.forEach { hosts[it] = AppConfig.LOOPBACK }
         val cnDomesticDnsTags = buildDnsCnModeFromRoutingRules(configContext, servers, domesticDns)
         val domesticDnsTags = buildDnsFromRoutingRules(
             configContext = configContext,
